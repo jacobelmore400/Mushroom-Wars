@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import * as z from "zod/v4";
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../..");
-const projectFile = path.join(repoRoot, "BLANK GAME", "BLANK GAME.yyp");
+const projectFile = path.join(repoRoot, "Munchkin Wars", "Munchkin Wars.yyp");
 
 export default defineTool({
   description: "Read the Munchkin Wars GameMaker project and list its name, rooms, and resources.",
@@ -27,8 +27,8 @@ export default defineTool({
       path: node.roomId?.path ?? "",
     }));
     return {
-      project: project.name ?? "BLANK GAME",
-      file: "BLANK GAME/BLANK GAME.yyp",
+      project: project.name ?? "Munchkin Wars",
+      file: "Munchkin Wars/Munchkin Wars.yyp",
       rooms,
       resources,
     };
