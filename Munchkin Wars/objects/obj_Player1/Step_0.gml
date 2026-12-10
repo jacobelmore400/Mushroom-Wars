@@ -47,7 +47,7 @@ move_and_collide(x_move, y_move, obj_Player1)
 
 if keyboard_check(ord("E")) == 1 {
     //Check for if a house is already selected
-    if selected_house = noone {
+    if selected_house == noone {
     busy = true
     //Select a house (Friendly Only) if not selected
     var house = instance_place(x, y, obj_house) 
@@ -91,9 +91,19 @@ if array_length(selecteds_list) > 0 {
     for (var i = 0; i < array_length(selecteds_list); i++) {
     	var source = selecteds_list[i]
         var target = targets_list[i]
-        if source.people_count < 0
+        
+        //Delete Target and Source if empty
+        if source.people_count <= 0   {
             array_delete(selecteds_list, i, 1)
             array_delete(targets_list, i, 1)
+        }
+        //Send the Troops!
+        else {
+            var troop = instance_create_layer(selecteds_list[i].x, selecteds_list[i].y, "Instances", obj_P1_Troops)
+            troop.target = targets_list[i]
+            selecteds_list[i].people_count --
+            
+        }
         
         
             
