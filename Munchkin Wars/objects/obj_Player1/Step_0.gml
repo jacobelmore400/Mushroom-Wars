@@ -52,16 +52,12 @@ if keyboard_check(ord("E")) == 1 {
     //Select a house (Friendly Only) if not selected
     var house = instance_place(x, y, obj_house) 
         if house != noone {
+            //TODO: Fix Image_Index to work for upgraded houses
             if house.image_index == 1 {
-            image_index = 1
             selected_house = house    
             is_line = true    
-        }
-        
-    }     
-     
-    image_index = 0
-    }
+        }}}
+
     
     
     
@@ -83,7 +79,7 @@ if keyboard_check(ord("E")) == 1 {
     }
 }
 
-else image_index = 0
+
     
 if keyboard_check(ord("Q")) == 1     selected_house = noone
 if keyboard_check(ord("E")) == 0     busy = false

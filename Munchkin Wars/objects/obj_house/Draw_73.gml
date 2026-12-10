@@ -6,3 +6,4 @@ draw_text(
     y - 40,
     string(floor(people_count)) + " / " + string(max_people)
 );
+

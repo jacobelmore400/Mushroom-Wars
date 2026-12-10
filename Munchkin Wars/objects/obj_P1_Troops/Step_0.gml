@@ -52,6 +52,7 @@ if (other_troop != noone && other_troop != id)
 
 if instance_place(x, y, obj_house) == target {
     //Check for Ally House
+    //TODO: Fix this to match for all houses
     if target.image_index == 1 {
         target.people_count ++
         
@@ -61,6 +62,7 @@ if instance_place(x, y, obj_house) == target {
         //Capture
         if target.people_count < 1 {
             target.image_index = 1
+            target.timer = 0
         }
         //Deplete People
         else {
