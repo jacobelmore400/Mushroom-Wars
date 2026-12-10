@@ -1,31 +1,31 @@
-if target != noone {
+if (instance_exists(target))
+{
+    var distance = point_distance(x, y, target.x, target.y);
 
-if target.x - x > 3 {
-    move_x = 1
-    
+    if (distance > 0)
+    {
+        var move_speed = min(1, distance);
+        var move_direction = point_direction(x, y, target.x, target.y);
+
+        move_x = lengthdir_x(move_speed, move_direction);
+        move_y = lengthdir_y(move_speed, move_direction);
+    }
+    else
+    {
+        move_x = 0;
+        move_y = 0;
+    }
 }
-else if x - target.x > 3 {
-    move_x = -1
-    
-}
-else move_x = 0
-    
-if target.y - y > 3 {
-    move_y = 1
-    
-}
-else if y - target.y > 3 {
-    move_y = -1
-    
-}
-else move_y = 0
+else
+{
+    move_x = 0;
+    move_y = 0;
 }
 
-move_and_collide(move_x, move_y, obj_P1_Troops)
+move_and_collide(move_x, move_y, obj_house);
 
-//Make it so Troops move away from each other so they aren't bunched up.
-var other_troop = place_meeting(x, y, obj_P1_Troops) 
-
+// Make it so troops move away from each other so they aren't bunched up.
+var other_troop = instance_place(x, y, obj_P1_Troops);
 
 if (other_troop != noone && other_troop != id)
 {
