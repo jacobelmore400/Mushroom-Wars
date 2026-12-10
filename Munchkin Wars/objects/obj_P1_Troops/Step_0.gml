@@ -22,7 +22,9 @@ else
     move_y = 0;
 }
 
-move_and_collide(move_x, move_y, obj_house);
+
+x += move_x
+y += move_y
 
 // Make it so troops move away from each other so they aren't bunched up.
 var other_troop = instance_place(x, y, obj_P1_Troops);
@@ -45,4 +47,27 @@ if (other_troop != noone && other_troop != id)
 
     x += lengthdir_x(separation, side_direction);
     y += lengthdir_y(separation, side_direction);
+}
+
+
+if instance_place(x, y, obj_house) == target {
+    //Check for Ally House
+    if target.image_index == 1 {
+        target.people_count ++
+        
+    }
+    //If Enemy House
+    else {
+        //Capture
+        if target.people_count < 1 {
+            target.image_index = 1
+        }
+        //Deplete People
+        else {
+            target.people_count --
+        }
+    }
+    
+    
+    instance_destroy()
 }

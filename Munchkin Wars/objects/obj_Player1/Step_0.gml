@@ -47,7 +47,7 @@ move_and_collide(x_move, y_move, obj_Player1)
 
 if keyboard_check(ord("E")) == 1 {
     //Check for if a house is already selected
-    if selected_house == noone {
+    if selected_house == noone and busy == false{
     busy = true
     //Select a house (Friendly Only) if not selected
     var house = instance_place(x, y, obj_house) 
@@ -67,6 +67,7 @@ if keyboard_check(ord("E")) == 1 {
     
     //Deploy Troops if this is a second house being selected
     else if busy == false{
+        busy = true
         var house = instance_place(x, y, obj_house)
         if house != noone {
             target_house = house
