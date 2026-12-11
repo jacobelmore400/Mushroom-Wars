@@ -22,7 +22,14 @@ if people_count < max_people {
 
 if timer >= activate_time {
     timer = 0
-    if people_count < max_people and obj_Player1.total_people < obj_Player1.max_people{
+    var can_grow = people_count < max_people
+    if image_index >= 3 and image_index <= 5 {
+        can_grow = can_grow and obj_Player1.total_people < obj_Player1.max_people
+    }
+    if image_index >= 6 and image_index <= 8 {
+        can_grow = can_grow and obj_Player2.total_people < obj_Player2.max_people
+    }
+    if can_grow {
         people_count ++
     }   
 }

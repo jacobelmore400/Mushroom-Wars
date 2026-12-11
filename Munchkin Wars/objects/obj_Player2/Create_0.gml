@@ -1,4 +1,5 @@
-//TODO: Bugtest and Playtest
+total_people = 0
+max_people = 0
 
 
 
@@ -7,7 +8,7 @@ y_move = 0
 can_move = true
 //From
 selected_house = noone
-
+upgrade_timer = 0
 //To
 target_house = noone
 target_x = undefined

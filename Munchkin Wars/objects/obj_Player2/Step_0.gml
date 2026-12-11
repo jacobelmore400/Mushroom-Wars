@@ -114,14 +114,16 @@ if array_length(selecteds_list) > 0 {
     
 }
 
+//Upgrade Menu
 if keyboard_check(vk_numpad0) == 1 {
     var house = instance_place(x, y, obj_house)
+    if house != noone  and place_meeting(x, y, obj_Upgrade_Dust) == false{
     if house.image_index >= 6 and house.image_index <= 8 {
         x = house.x
         y = house.y
         image_index = 1
         can_move = false
-    }
+    }}
 }
 
 if keyboard_check(vk_up) == 1 and can_move = false {
@@ -130,11 +132,37 @@ if keyboard_check(vk_up) == 1 and can_move = false {
     if house.people_count >= house.max_people {
     if house.image_index == 6 or house.image_index == 7 {
         house.people_count -= house.max_people
-        house.image_index ++
+        instance_create_layer(x, y, self.layer, obj_Upgrade_Dust)
     }}}
     image_index = 0
     can_move = true
 }
+
+  
+    
+
+
+
+
+//Count total People and max People
+max_people = 0
+with obj_house {
+    if image_index == 6          obj_Player2.max_people += 30
+    else if image_index == 7     obj_Player2.max_people += 100
+    else if image_index == 8     obj_Player2.max_people += 250    
+}
+
+total_people = 0
+with obj_house {
+    if image_index >= 6 and image_index <= 8  {
+        obj_Player2.total_people += people_count
+    }
+}
+with obj_P2_Troops {
+    obj_Player2.total_people ++
+}
+
+show_debug_message(string(total_people) + "/" + string(max_people))
 
 
 
