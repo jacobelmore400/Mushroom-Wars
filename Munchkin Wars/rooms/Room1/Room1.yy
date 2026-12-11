@@ -31,6 +31,7 @@
     {"name":"inst_49F7F914","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_4EAB5E3B","path":"rooms/Room1/Room1.yy",},
     {"name":"inst_4AA688D5","path":"rooms/Room1/Room1.yy",},
+    {"name":"inst_8F31C0B2","path":"rooms/Room1/Room1.yy",},
   ],
   "isDnd":false,
   "layers":[
