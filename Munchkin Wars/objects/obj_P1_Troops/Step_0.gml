@@ -53,7 +53,7 @@ if (other_troop != noone && other_troop != id)
 if instance_place(x, y, obj_house) == target {
     //Check for Ally House
     //TODO: Fix this to match for all houses
-    if target.image_index == 1 {
+    if target.image_index >= 3 and target.image_index <= 5 {
         target.people_count ++
         
     }
@@ -61,7 +61,16 @@ if instance_place(x, y, obj_house) == target {
     else {
         //Capture
         if target.people_count < 1 {
-            target.image_index = 1
+            //Convert to Blue, but downgrade once if red
+            //Red Conversions
+            if target.image_index == 8     target.image_index = 4
+            if target.image_index == 7 or target.image_index == 6     target.image_index = 3
+            
+            //Colorless Conversions
+            if target.image_index == 2     target.image_index = 5
+            if target.image_index == 1     target.image_index = 4
+            if target.image_index == 0     target.image_index = 3        
+        
             target.timer = 0
         }
         //Deplete People

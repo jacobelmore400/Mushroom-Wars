@@ -1,15 +1,33 @@
+if image_index == 0 or image_index == 3 or image_index == 6 {
+    max_people = 10;
+    activate_time = 60
+}    
+
+if image_index == 1 or image_index == 4 or image_index == 7 {    
+    max_people = 25;
+    activate_time = 30
+}   
+ 
+if image_index == 2 or image_index == 5 or image_index == 8 {
+    max_people = 50;     
+    activate_time = 10 
+}
 
 
-
-
-if timer != 59 or people_count < max_people {
+if people_count < max_people {
     timer ++
 }
 
 //TODO: Check house level here
-if image_index != 0 {
-if timer == 60 {
+if image_index == 0 or image_index == 3 or image_index == 6 {
+if timer >= activate_time {
     timer = 0
     if people_count < max_people    people_count ++
 }
 } 
+
+
+
+
+
+

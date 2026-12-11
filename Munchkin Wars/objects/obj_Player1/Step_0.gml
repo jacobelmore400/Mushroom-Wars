@@ -41,8 +41,9 @@ if x > x_max     x -= 1
 if y < y_min     y += 1
 if y > y_max     y -= 1            
 
+if can_move == true {
 move_and_collide(x_move, y_move, obj_Player1)
-
+}
 
 
 if keyboard_check(ord("E")) == 1 {
@@ -53,7 +54,7 @@ if keyboard_check(ord("E")) == 1 {
     var house = instance_place(x, y, obj_house) 
         if house != noone {
             //TODO: Fix Image_Index to work for upgraded houses
-            if house.image_index == 1 {
+            if house.image_index >= 3 and house.image_index <= 5 {
             selected_house = house    
             is_line = true    
         }}}
@@ -81,7 +82,11 @@ if keyboard_check(ord("E")) == 1 {
 
 
     
-if keyboard_check(ord("Q")) == 1     selected_house = noone
+if keyboard_check(ord("Q")) == 1  {   
+    selected_house = noone
+    image_index = 0
+    can_move = true
+}
 if keyboard_check(ord("E")) == 0     busy = false
     
 if array_length(selecteds_list) > 0 {
@@ -108,4 +113,28 @@ if array_length(selecteds_list) > 0 {
     }
     
 }
+
+if keyboard_check(ord("Z")) == 1 {
+    var house = instance_place(x, y, obj_house)
+    if house.image_index >= 3 and house.image_index <= 5 {
+        x = house.x
+        y = house.y
+        image_index = 1
+        can_move = false
+    }
+}
+
+if keyboard_check(ord("W")) == 1 and can_move = false {
+    var house = instance_place(x, y, obj_house)
+    if house.max_people == house.people_count {
+    if house.image_index == 3 or house.image_index == 4 {
+        house.people_count = 0
+        house.image_index ++
+    }}
+    image_index = 0
+    can_move = true
+}
+
+
+
 

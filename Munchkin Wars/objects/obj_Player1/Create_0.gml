@@ -8,7 +8,7 @@
 
 x_move = 0
 y_move = 0
-
+can_move = true
 //From
 selected_house = noone
 
