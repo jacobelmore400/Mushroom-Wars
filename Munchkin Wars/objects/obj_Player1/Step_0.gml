@@ -166,3 +166,13 @@ show_debug_message(string(total_people) + "/" + string(max_people))
 
 
 
+
+if max_people <= 0 and total_people <= 0 {
+    global.winner = "Red"
+    room_goto(rm_Win_Screen)
+}
+
+
+
+
+
