@@ -19,12 +19,12 @@ if people_count < max_people {
 }
 
 //TODO: Check house level here
-if image_index == 0 or image_index == 3 or image_index == 6 {
+
 if timer >= activate_time {
     timer = 0
     if people_count < max_people    people_count ++
 }
-} 
+
 
 
 

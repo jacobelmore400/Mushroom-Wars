@@ -1,6 +1,3 @@
-//TODO: Make it so people come out of the houses when the connection is built and attack other houses.
-//TODO: Fix targeting and other errors with selecting targets or selected houses.
-//TODO: Make it so you can have multiple starting and stopping targets
 //TODO: Make P2
 //TODO: Bugtest and Playtest
 

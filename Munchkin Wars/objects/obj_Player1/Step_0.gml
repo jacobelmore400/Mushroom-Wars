@@ -66,7 +66,7 @@ if keyboard_check(ord("E")) == 1 {
     else if busy == false{
         busy = true
         var house = instance_place(x, y, obj_house)
-        if house != noone {
+        if house != noone and house != selected_house{
             target_house = house
             target_x = house.x
             target_y = house.y
@@ -126,11 +126,12 @@ if keyboard_check(ord("Z")) == 1 {
 
 if keyboard_check(ord("W")) == 1 and can_move = false {
     var house = instance_place(x, y, obj_house)
-    if house.max_people == house.people_count {
+    if instance_exists(house) == true   {
+    if house.people_count >= house.max_people {
     if house.image_index == 3 or house.image_index == 4 {
-        house.people_count = 0
+        house.people_count -= house.max_people
         house.image_index ++
-    }}
+    }}}
     image_index = 0
     can_move = true
 }
