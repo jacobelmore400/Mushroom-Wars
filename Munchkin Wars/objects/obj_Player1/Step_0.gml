@@ -52,6 +52,8 @@ if keyboard_check(ord("E")) == 1 {
     busy = true
     //Select a house (Friendly Only) if not selected
     var house = instance_place(x, y, obj_house) 
+    if house == noone     house = instance_place(x, y, obj_Tower)    
+        
         if house != noone {
             //TODO: Fix Image_Index to work for upgraded houses
             if house.image_index >= 3 and house.image_index <= 5 {
@@ -66,6 +68,7 @@ if keyboard_check(ord("E")) == 1 {
     else if busy == false{
         busy = true
         var house = instance_place(x, y, obj_house)
+        if house == noone     house = instance_place(x, y, obj_Tower)
         if house != noone and house != selected_house{
             target_house = house
             target_x = house.x
@@ -95,9 +98,12 @@ if array_length(selecteds_list) > 0 {
         var target = targets_list[i]
         
         //Delete Target and Source if empty
-        if source.people_count <= 0   {
+        var remove_order = !instance_exists(source) or !instance_exists(target)
+        if !remove_order     remove_order = source.people_count <= 0
+        if remove_order {
             array_delete(selecteds_list, i, 1)
             array_delete(targets_list, i, 1)
+            i -= 1
         }
         //Send the Troops!
         else {
@@ -117,6 +123,7 @@ if array_length(selecteds_list) > 0 {
 //Upgrade Menu
 if keyboard_check(ord("Z")) == 1 {
     var house = instance_place(x, y, obj_house)
+    if house == noone     house = instance_place(x, y, obj_Tower)
     if house != noone  and place_meeting(x, y, obj_Upgrade_Dust) == false{
     if house.image_index >= 3 and house.image_index <= 5 {
         x = house.x
@@ -125,9 +132,10 @@ if keyboard_check(ord("Z")) == 1 {
         can_move = false
     }}
 }
-
+ 
 if keyboard_check(ord("W")) == 1 and can_move = false {
     var house = instance_place(x, y, obj_house)
+    if house == noone     house = instance_place(x, y, obj_Tower)
     if instance_exists(house) == true   {
     if house.people_count >= house.max_people {
     if house.image_index == 3 or house.image_index == 4 {
@@ -138,9 +146,29 @@ if keyboard_check(ord("W")) == 1 and can_move = false {
     can_move = true
 }
 
-  
-    
+//Convert to House
+if keyboard_check(ord("A")) == 1 and can_move = false and instance_place(x, y, obj_house) == noone and place_meeting(x, y, obj_MakeHouse_Dust) == false {
+    var tower = instance_place(x, y, obj_Tower)
+    if instance_exists(tower) == true    {
+    if tower.people_count >= tower.max_people {
+        tower.people_count -= tower.max_people
+        instance_create_layer(x, y, self.layer, obj_MakeHouse_Dust)
+    } }
+    image_index = 0
+    can_move = true
+}
 
+//Convert to Tower
+if keyboard_check(ord("D")) == 1 and can_move = false and instance_place(x, y, obj_Tower) == noone and place_meeting(x, y, obj_MakeTower_Dust) == false {
+    var house = instance_place(x, y, obj_house)
+    if instance_exists(house) == true    {
+    if house.people_count >= house.max_people {
+        house.people_count -= house.max_people
+        instance_create_layer(x, y, self.layer, obj_MakeTower_Dust)
+    } }
+    image_index = 0
+    can_move = true
+}
 
 
 
@@ -150,6 +178,11 @@ with obj_house {
     if image_index == 3          obj_Player1.max_people += 30
     else if image_index == 4     obj_Player1.max_people += 100
     else if image_index == 5     obj_Player1.max_people += 250    
+}
+with obj_Tower {
+    if image_index == 3          obj_Player1.max_people += 30
+    else if image_index == 4     obj_Player1.max_people += 100
+    else if image_index == 5     obj_Player1.max_people += 250
 }
 
 total_people = 0
@@ -161,8 +194,13 @@ with obj_house {
 with obj_P1_Troops {
     obj_Player1.total_people ++
 }
+with obj_Tower {
+    if image_index >= 3 and image_index <= 5  {
+        obj_Player1.total_people += people_count
+    }
+}
 
-show_debug_message(string(total_people) + "/" + string(max_people))
+
 
 
 
@@ -176,3 +214,7 @@ if max_people <= 0 and total_people <= 0 {
 
 
 
+if (keyboard_check_pressed(vk_f11))
+{
+    window_set_fullscreen(!window_get_fullscreen());
+}

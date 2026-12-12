@@ -1,3 +1,6 @@
+//TODO: Make the 2nd frame of Player 1 and 2 have the options on the outside of the circle instead of the inside.
+
+
 total_people = 0
 max_people = 0
 

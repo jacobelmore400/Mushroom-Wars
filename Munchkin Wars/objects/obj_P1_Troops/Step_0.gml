@@ -6,6 +6,7 @@ if (instance_exists(target))
     {
         var move_speed = min(1, distance);
         var move_direction = point_direction(x, y, target.x, target.y);
+        direction = move_direction
 
         move_x = lengthdir_x(move_speed, move_direction);
         move_y = lengthdir_y(move_speed, move_direction);
@@ -50,7 +51,7 @@ if (other_troop != noone && other_troop != id)
 }
 
 
-if instance_place(x, y, obj_house) == target {
+if instance_place(x, y, obj_house) == target or instance_place(x, y, obj_Tower) == target {
     //Check for Ally House
     //TODO: Fix this to match for all houses
     if target.image_index >= 3 and target.image_index <= 5 {

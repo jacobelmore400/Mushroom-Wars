@@ -1,9 +1,6 @@
-rooms = asset_get_ids(asset_room);
-array_delete(rooms, 0, 2)
+var maps = [rm_Map_1, rm_Map_2, rm_Map_3]
 
 global.winner = noone
 
-
-var pick = array_get(rooms, random_range(0, array_length(rooms)-1))
-
-room_goto(pick)
+randomize()
+room_goto(maps[irandom(array_length(maps) - 1)])

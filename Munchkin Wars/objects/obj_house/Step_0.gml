@@ -10,7 +10,7 @@ if image_index == 1 or image_index == 4 or image_index == 7 {
  
 if image_index == 2 or image_index == 5 or image_index == 8 {
     max_people = 250;     
-    activate_time = 10 
+    activate_time = 15 
 }
 
 
