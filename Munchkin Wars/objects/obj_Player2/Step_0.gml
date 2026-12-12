@@ -66,21 +66,35 @@ if (ai_enabled)
             {
                 var target_instance = ai_targets[target_index];
 
-                var source_capacity =
-                    source_instance.image_index == 0
-                    || source_instance.image_index == 3
-                    || source_instance.image_index == 6 ? 30 :
-                    source_instance.image_index == 1
-                    || source_instance.image_index == 4
-                    || source_instance.image_index == 7 ? 100 : 250;
+                var source_capacity = 250;
 
-                var target_capacity =
-                    target_instance.image_index == 0
+                if (source_instance.image_index == 0
+                    || source_instance.image_index == 3
+                    || source_instance.image_index == 6)
+                {
+                    source_capacity = 30;
+                }
+                else if (source_instance.image_index == 1
+                    || source_instance.image_index == 4
+                    || source_instance.image_index == 7)
+                {
+                    source_capacity = 100;
+                }
+
+                var target_capacity = 250;
+
+                if (target_instance.image_index == 0
                     || target_instance.image_index == 3
-                    || target_instance.image_index == 6 ? 30 :
-                    target_instance.image_index == 1
+                    || target_instance.image_index == 6)
+                {
+                    target_capacity = 30;
+                }
+                else if (target_instance.image_index == 1
                     || target_instance.image_index == 4
-                    || target_instance.image_index == 7 ? 100 : 250;
+                    || target_instance.image_index == 7)
+                {
+                    target_capacity = 100;
+                }
 
                 var candidate = {
                     source: source_instance,
